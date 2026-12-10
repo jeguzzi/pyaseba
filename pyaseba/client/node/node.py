@@ -705,7 +705,7 @@ class Node:
                     j += 1
                 assert i in vi
                 name, size = vi[i]
-                l = min(size - j, len(vs))
+                l = min(size - j, len(vs))  # noqa: E741
                 if l:
                     names.append(name)
                     self._variable_values[name][j:j + l] = vs[:l]
