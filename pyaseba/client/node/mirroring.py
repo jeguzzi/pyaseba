@@ -1,5 +1,5 @@
 import dataclasses as dc
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Iterable, Sequence
 from itertools import chain
 from typing import NotRequired, TypedDict
 
