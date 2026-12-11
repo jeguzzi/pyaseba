@@ -28,7 +28,7 @@ jobs:
           - "3.15"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: src/pyaseba
       - if: runner.os == 'Linux'
@@ -41,7 +41,7 @@ jobs:
       #   with:
       #     repository: 'G-P-S/bonjour-win-sdk'
       #     path: "bonjour-win-sdk"
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: install deps
@@ -81,12 +81,6 @@ jobs:
           pattern: wheel-*
           path: dist
           merge-multiple: true
-      - run: |
-          echo "Ignore generic linux wheels:" $(find dist -type f | grep linux_x86_64)
-          rm -f dist/*linux_x86_64*
-      # - run: |
-      #     echo "Ignore wrong macos wheels:" $(find dist -type f | grep macosx_26_0)
-      #     rm -f dist/*macosx_26_0*
       - name: Publish to Test PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
@@ -110,12 +104,6 @@ jobs:
           pattern: wheel-*
           path: dist
           merge-multiple: true
-      # - run: |
-      #     echo "Ignore generic linux wheels:" $(find dist -type f | grep linux_x86_64)
-      #     rm -f dist/*linux_x86_64*
-      - run: |
-          echo "Ignore wrong macos wheels:" $(find dist -type f | grep macosx_26_0)
-          rm -f dist/*macosx_26_0*
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
